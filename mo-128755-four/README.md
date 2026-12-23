@@ -37,6 +37,21 @@ Here the independent benchmark uses four independent Binomial(n, 1/2) distances.
 | 40 | 0.021046 |
 | 60 | 0.021086 |
 
+## An independent test with five windows
+
+The same method, with the proved cumulant formula, predicts a constant for any number of windows. `pred.py` gives 0 for three windows, as the three-window theorem requires, and 1/(6√(2π³)) for four.
+
+For five windows it predicts **0.0264557**, which is exactly 5/4 of the four-window constant. Exact five-window means for n ≤ 40, computed with `kw.cpp` in double precision, extrapolate to **0.02647**, about 0.07% away. The constant was not fitted to these data.
+
+| n | √n·(E X_5 − independent) |
+|---:|---:|
+| 10 | 0.026599 |
+| 20 | 0.026271 |
+| 30 | 0.026305 |
+| 40 | 0.026335 |
+
+Predictions not yet tested: 0.035816 for six windows and 0.038461 for seven.
+
 ## Where the constant comes from
 
 The pairwise result means the four distances are uncorrelated, so after scaling they behave like four independent standard normals. That fixes the leading √n term, which is the same as in the independent case.
@@ -54,7 +69,7 @@ where G is a vector of four independent standard normals. The cumulant values an
 
 - Items 1 and 2 are exact computations.
 - Item 3 is proved for every n ≥ 2 in [CUMULANTS.md](CUMULANTS.md). The proof gives a general formula for every fourth cumulant of any set of windows, checked against exact enumeration by `cumcheck.py`.
-- Item 4 is a conjecture. The Edgeworth step is not rigorous here, because the distances are lattice-valued and the minimum is not smooth. The numerical agreement is strong.
+- Item 4 is a conjecture. It now has an independent check: the five-window prediction matches exact data to about 0.07%. The Edgeworth step is not rigorous here, because the distances are lattice-valued and the minimum is not smooth. The numerical agreement is strong.
 
 ## Reproduce
 
@@ -63,6 +78,8 @@ python3 four.py           # quick checks, about 5 s
 python3 cumcheck.py       # the cumulant formula against enumeration, a few seconds
 python3 four.py --long    # exact values to n = 60, a few minutes
 g++ -O3 -o k4 k4.cpp && ./k4 160 1000000007
+g++ -O3 -o kw kw.cpp && ./kw 5 40      # five windows, about 2 minutes
+python3 pred.py 5                       # predicted constant (needs mpmath)
 ```
 
 Prepared with Claude Code (Anthropic). Not peer reviewed.
