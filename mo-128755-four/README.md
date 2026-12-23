@@ -10,7 +10,7 @@ For three windows the expected minimum equals the independent benchmark exactly.
 
 **2. Probably no simple closed form.** Using `k4.cpp`, G(n) was computed modulo two large primes for n ≤ 160. No linear recurrence with polynomial coefficients of order ≤ 9 and degree ≤ 13 fits. Most closed forms built from binomials, like the three-window formula, would satisfy such a recurrence. This is evidence, not a proof.
 
-**3. The fourth-order cumulants have a simple exact pattern.** Write Δ_j = D_j − n/2. Exact enumeration for 3 ≤ n ≤ 9 gives the following (`four.py` re-checks 3 ≤ n ≤ 7 to stay fast):
+**3. The fourth-order cumulants have a simple exact pattern** ([proof](CUMULANTS.md)). Write Δ_j = D_j − n/2. For every n ≥ 2:
 
 | Cumulant of (Δ_a, Δ_b, Δ_c, Δ_d) | Value |
 |---|---|
@@ -53,13 +53,14 @@ where G is a vector of four independent standard normals. The cumulant values an
 ## What is and is not proved
 
 - Items 1 and 2 are exact computations.
-- Item 3 is exact for 3 ≤ n ≤ 9. For general n it should follow from locality: a joint cumulant of the mismatch bits vanishes unless they share underlying bits, so each cumulant is affine in n once n exceeds the span of the windows. That argument has not been written out.
+- Item 3 is proved for every n ≥ 2 in [CUMULANTS.md](CUMULANTS.md). The proof gives a general formula for every fourth cumulant of any set of windows, checked against exact enumeration by `cumcheck.py`.
 - Item 4 is a conjecture. The Edgeworth step is not rigorous here, because the distances are lattice-valued and the minimum is not smooth. The numerical agreement is strong.
 
 ## Reproduce
 
 ```sh
-python3 four.py           # quick checks, about 20 s
+python3 four.py           # quick checks, about 5 s
+python3 cumcheck.py       # the cumulant formula against enumeration, a few seconds
 python3 four.py --long    # exact values to n = 60, a few minutes
 g++ -O3 -o k4 k4.cpp && ./k4 160 1000000007
 ```
